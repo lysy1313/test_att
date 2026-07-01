@@ -141,16 +141,32 @@
         </h2>
 
         <form class="schedule__form" data-schedule-form>
-          <div class="schedule__field">
+          <div class="schedule__field schedule__field--date" data-calendar-field>
             <label class="schedule__label" for="date-from">Дата с</label>
-            <input class="schedule__input" id="date-from" name="dateFrom" type="text" placeholder="Дд.Мм.Гггг"
-              autocomplete="off" />
+            <div class="schedule__date-control">
+              <input class="schedule__input schedule__input--date" id="date-from" name="dateFrom" type="text" placeholder="Дд.Мм.Гггг"
+                autocomplete="off" inputmode="numeric" data-calendar-input />
+              <button class="schedule__calendar-button" type="button" aria-label="Открыть календарь: дата с" aria-expanded="false"
+                data-calendar-toggle>
+                <svg class="icon schedule__calendar-icon" aria-hidden="true">
+                  <use href="/src/assets/icons/sprite.svg#icon-calendar-date"></use>
+                </svg>
+              </button>
+            </div>
           </div>
 
-          <div class="schedule__field">
+          <div class="schedule__field schedule__field--date" data-calendar-field>
             <label class="schedule__label" for="date-to">Дата по</label>
-            <input class="schedule__input" id="date-to" name="dateTo" type="text" placeholder="Дд.Мм.Гггг"
-              autocomplete="off" />
+            <div class="schedule__date-control">
+              <input class="schedule__input schedule__input--date" id="date-to" name="dateTo" type="text" placeholder="Дд.Мм.Гггг"
+                autocomplete="off" inputmode="numeric" data-calendar-input />
+              <button class="schedule__calendar-button" type="button" aria-label="Открыть календарь: дата по" aria-expanded="false"
+                data-calendar-toggle>
+                <svg class="icon schedule__calendar-icon" aria-hidden="true">
+                  <use href="/src/assets/icons/sprite.svg#icon-calendar-date"></use>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div class="schedule__field">

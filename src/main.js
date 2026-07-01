@@ -1,3 +1,4 @@
+import "flatpickr/dist/flatpickr.min.css";
 import "./styles/main.scss";
 
 import { initBurgerMenu } from "./js/burger.js";

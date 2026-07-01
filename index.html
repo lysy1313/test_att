@@ -1,13 +1,447 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>test_att</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Экскурсия Тысячелетний Брест и Брестская крепость" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Экскурсия Брест</title>
+</head>
+
+<body>
+  <header class="header" data-header>
+    <div class="container header__container">
+      <a class="header__logo-link" href="#program" aria-label="Ekskursii.by — на главную">
+        <img class="header__logo" src="/src/assets/logos/logo_header.svg" alt="Ekskursii.by" width="50" height="40" />
+      </a>
+
+      <nav class="header__nav" aria-label="Основная навигация" data-menu>
+        <ul class="header__list">
+          <li class="header__item"><a class="header__link" href="#program">Программа</a></li>
+          <li class="header__item"><a class="header__link" href="#schedule">Расписание</a></li>
+          <li class="header__item"><a class="header__link" href="#reviews">Отзывы</a></li>
+          <li class="header__item header-dropdown header-dropdown--contacts" data-dropdown>
+            <button class="header__link header-dropdown__toggle" type="button" aria-expanded="false">
+              Контакты
+              <svg class="icon header__chevron" aria-hidden="true">
+                <use href="/src/assets/icons/sprite.svg#icon-chevron-down"></use>
+              </svg>
+            </button>
+
+            <div class="header-dropdown__menu header-dropdown__menu--contacts">
+              <a class="header-contact__phone" href="tel:+375297566665">
+                <svg class="icon" aria-hidden="true">
+                  <use href="/src/assets/icons/sprite.svg#icon-phone"></use>
+                </svg>
+                +375 29 756-66-65
+              </a>
+
+              <div class="header-contact__socials" aria-label="Социальные сети">
+                <a class="header-contact__social" href="#" aria-label="Viber">
+                  <svg class="icon">
+                    <use href="/src/assets/icons/sprite.svg#icon-viber"></use>
+                  </svg>
+                </a>
+                <a class="header-contact__social" href="#" aria-label="Telegram">
+                  <svg class="icon">
+                    <use href="/src/assets/icons/sprite.svg#icon-telegram"></use>
+                  </svg>
+                </a>
+                <a class="header-contact__social" href="#" aria-label="WhatsApp">
+                  <svg class="icon">
+                    <use href="/src/assets/icons/sprite.svg#icon-whatsapp"></use>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <div class="header-dropdown header-dropdown--currency" data-dropdown>
+          <button class="header__language header-dropdown__toggle" type="button" aria-expanded="false">
+            <span data-dropdown-label>BYN</span>
+            <svg class="icon header__chevron" aria-hidden="true">
+              <use href="/src/assets/icons/sprite.svg#icon-chevron-down"></use>
+            </svg>
+          </button>
+
+          <ul class="header-dropdown__menu header-dropdown__menu--currency" aria-label="Выбор валюты">
+            <li><button class="header-dropdown__option is-active" type="button" data-dropdown-option>BYN</button></li>
+            <li><button class="header-dropdown__option" type="button" data-dropdown-option>RUB</button></li>
+            <li><button class="header-dropdown__option" type="button" data-dropdown-option>EUR</button></li>
+          </ul>
+        </div>
+
+        <div class="header-dropdown header-dropdown--language" data-dropdown>
+          <button class="header__language header-dropdown__toggle" type="button" aria-expanded="false">
+            <span data-dropdown-label>РУС</span>
+            <svg class="icon header__chevron" aria-hidden="true">
+              <use href="/src/assets/icons/sprite.svg#icon-chevron-down"></use>
+            </svg>
+          </button>
+
+          <ul class="header-dropdown__menu header-dropdown__menu--currency" aria-label="Выбор языка">
+            <li><button class="header-dropdown__option is-active" type="button" data-dropdown-option>РУС</button></li>
+            <li><button class="header-dropdown__option" type="button" data-dropdown-option>ENG</button></li>
+            <li><button class="header-dropdown__option" type="button" data-dropdown-option>BY</button></li>
+          </ul>
+        </div>
+
+        <a class="header__booking" href="#schedule">Бронировать</a>
+      </div>
+
+      <button class="header__burger" type="button" aria-label="Открыть меню" aria-expanded="false" data-burger>
+        <span class="header__burger-line"></span>
+        <span class="header__burger-line"></span>
+        <span class="header__burger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="program" aria-labelledby="hero-title">
+      <picture class="hero__picture">
+        <img class="hero__image" src="/src/assets/images/brest.webp" alt="Вид на вокзал Бреста" width="1440"
+          height="856" />
+      </picture>
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="container hero__container">
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title">
+            Экскурсия<br />
+            Тысячелетний Брест и<br />
+            Брестская крепость
+          </h1>
+          <p class="hero__subtitle">Погрузитесь в историю наследия заповедной памяти</p>
+
+          <button class="button hero__button" type="button" data-scroll-to="schedule">Расписание</button>
+
+          <button class="hero__scroll" type="button" aria-label="Перейти к расписанию" data-scroll-to="schedule">
+            <span class="hero__scroll-icon" aria-hidden="true">
+              <span class="hero__scroll-chevron"></span>
+              <span class="hero__scroll-chevron"></span>
+              <span class="hero__scroll-chevron"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="container schedule__container">
+        <h2 class="schedule__title" id="schedule-title">
+          Расписание экскурсии<br />
+          <span>Тысячелетний Брест и Брестская крепость</span>
+        </h2>
+
+        <form class="schedule__form" data-schedule-form>
+          <div class="schedule__field">
+            <label class="schedule__label" for="date-from">Дата с</label>
+            <input class="schedule__input" id="date-from" name="dateFrom" type="text" placeholder="Дд.Мм.Гггг"
+              autocomplete="off" />
+          </div>
+
+          <div class="schedule__field">
+            <label class="schedule__label" for="date-to">Дата по</label>
+            <input class="schedule__input" id="date-to" name="dateTo" type="text" placeholder="Дд.Мм.Гггг"
+              autocomplete="off" />
+          </div>
+
+          <div class="schedule__field">
+            <label class="schedule__label" for="adults">Кол-во взрослых</label>
+            <select class="schedule__select" id="adults" name="adults">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+
+          <div class="schedule__field">
+            <label class="schedule__label" for="children">Кол-во детей</label>
+            <select class="schedule__select" id="children" name="children">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+
+          <button class="button schedule__search" type="submit">Поиск</button>
+          <p class="schedule__message" role="status" aria-live="polite" data-form-message></p>
+        </form>
+
+        <div class="schedule__cards">
+          <article class="schedule-card schedule-card--disabled">
+            <header class="schedule-card__header">
+              <time class="schedule-card__date" datetime="2026-06-18">18.06.2026 (чт.)</time>
+              <strong class="schedule-card__price">60.00 BYN / 55.00 BYN</strong>
+            </header>
+            <p class="schedule-card__time">Начало: 18:00 – 4 ч. 15 мин.</p>
+            <p class="schedule-card__places">Нет мест</p>
+          </article>
+
+          <article class="schedule-card">
+            <header class="schedule-card__header">
+              <time class="schedule-card__date" datetime="2026-06-25">25.06.2026 (чт.)</time>
+              <strong class="schedule-card__price">60.00 BYN / 55.00 BYN</strong>
+            </header>
+            <p class="schedule-card__time">Начало: 18:00 – 4 ч. 15 мин.</p>
+            <p class="schedule-card__places">Осталось мест: 2</p>
+            <button class="schedule-card__button" type="button">Бронировать</button>
+          </article>
+
+          <article class="schedule-card">
+            <header class="schedule-card__header">
+              <time class="schedule-card__date" datetime="2026-06-25">25.06.2026 (чт.)</time>
+              <strong class="schedule-card__price">60.00 BYN / 55.00 BYN</strong>
+            </header>
+            <p class="schedule-card__time">Начало: 18:00 – 4 ч. 15 мин.</p>
+            <p class="schedule-card__places">Осталось мест: 2</p>
+            <button class="schedule-card__button" type="button">Бронировать</button>
+          </article>
+
+          <article class="schedule-card">
+            <header class="schedule-card__header">
+              <time class="schedule-card__date" datetime="2026-06-25">25.06.2026 (чт.)</time>
+              <strong class="schedule-card__price">60.00 BYN / 55.00 BYN</strong>
+            </header>
+            <p class="schedule-card__time">Начало: 18:00 – 4 ч. 15 мин.</p>
+            <p class="schedule-card__places">Осталось мест: 2</p>
+            <button class="schedule-card__button" type="button">Бронировать</button>
+          </article>
+
+          <article class="schedule-card">
+            <header class="schedule-card__header">
+              <time class="schedule-card__date" datetime="2026-06-25">25.06.2026 (чт.)</time>
+              <strong class="schedule-card__price">60.00 BYN / 55.00 BYN</strong>
+            </header>
+            <p class="schedule-card__time">Начало: 18:00 – 4 ч. 15 мин.</p>
+            <p class="schedule-card__places">Осталось мест: 2</p>
+            <button class="schedule-card__button" type="button">Бронировать</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container reviews__container">
+        <h2 class="reviews__title" id="reviews-title">Отзывы наших клиентов</h2>
+
+        <div class="reviews__viewport" data-reviews-viewport>
+          <div class="reviews__track" data-reviews-track>
+            <article class="review-card" data-review-card>
+              <div class="review-card__layout">
+                <img class="review-card__avatar" src="/src/assets/images/avatar.webp" alt="Марина" width="72"
+                  height="72" />
+
+                <div class="review-card__content">
+                  <div class="review-card__top">
+                    <h3 class="review-card__name">Марина, <span>Санкт-Петербург</span></h3>
+                    <time class="review-card__date" datetime="2026-06-11">11-Июня-2026</time>
+                  </div>
+
+                  <div class="review-card__rating" aria-label="Оценка 4 из 5">
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star review-card__star--muted" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                  </div>
+
+                  <p class="review-card__text" id="review-1-text">Поездка очень понравилась! Усадьба Оринского, которого
+                    знают все, но о нем знают меньше. Быт белорусской усадьбы атмосфере. Три очень интересных костела,
+                    православный храм. Гид Юрий рассказывал интересно, видна любовь к родному краю, что всегда
+                    вдохновляет. Три очень интересных костела, православный храм. Гид Юрий рассказывал интересно, видна
+                    любовь к родному краю, что всегда вдохновляет. Три очень интересных костела, православный храм. Гид
+                    Юрий рассказывал интересно, видна любовь к родному краю, что всегда вдохновляет.</p>
+
+                  <button class="review-card__toggle" type="button" aria-expanded="false" aria-controls="review-1-text"
+                    data-review-toggle>
+                    далее...
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article class="review-card" data-review-card>
+              <div class="review-card__layout">
+                <img class="review-card__avatar" src="/src/assets/images/avatar.webp" alt="Марина" width="72"
+                  height="72" />
+
+                <div class="review-card__content">
+                  <div class="review-card__top">
+                    <h3 class="review-card__name">Марина, <span>Санкт-Петербург</span></h3>
+                    <time class="review-card__date" datetime="2026-06-11">11-Июня-2026</time>
+                  </div>
+
+                  <div class="review-card__rating" aria-label="Оценка 4 из 5">
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star review-card__star--muted" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                  </div>
+
+                  <p class="review-card__text" id="review-2-text">Поездка очень понравилась! Усадьба Оринского, которого
+                    знают все, но о нем знают меньше. Быт белорусской усадьбы атмосфере. Три очень интересных костела,
+                    православный храм. Гид Юрий рассказывал интересно, видна любовь к родному краю. Организация была
+                    понятной, бронирование быстрым, а маршрут комфортным.</p>
+
+                  <button class="review-card__toggle" type="button" aria-expanded="false" aria-controls="review-2-text"
+                    data-review-toggle>
+                    далее...
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article class="review-card" data-review-card>
+              <div class="review-card__layout">
+                <img class="review-card__avatar" src="/src/assets/images/avatar.webp" alt="Марина" width="72"
+                  height="72" />
+
+                <div class="review-card__content">
+                  <div class="review-card__top">
+                    <h3 class="review-card__name">Марина, <span>Санкт-Петербург</span></h3>
+                    <time class="review-card__date" datetime="2026-06-12">12-Июня-2026</time>
+                  </div>
+
+                  <div class="review-card__rating" aria-label="Оценка 4 из 5">
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                    <svg class="icon review-card__star review-card__star--muted" aria-hidden="true">
+                      <use href="/src/assets/icons/sprite.svg#icon-star"></use>
+                    </svg>
+                  </div>
+
+                  <p class="review-card__text" id="review-3-text">Хорошая организация, удобная бронь и приятный маршрут.
+                    Экскурсия получилась спокойной и информативной, особенно понравилась часть про Брестскую крепость.
+                    Гид отвечал на вопросы, рассказывал понятно и не перегружал лишними деталями. Рекомендую для первой
+                    поездки в Брест.</p>
+
+                  <button class="review-card__toggle" type="button" aria-expanded="false" aria-controls="review-3-text"
+                    data-review-toggle>
+                    далее...
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="reviews__controls" aria-label="Навигация отзывов">
+          <button class="reviews__button" type="button" aria-label="Предыдущий отзыв" data-slider-prev>
+            <svg class="icon" aria-hidden="true">
+              <use href="/src/assets/icons/sprite.svg#icon-arrow-left"></use>
+            </svg>
+          </button>
+          <button class="reviews__button reviews__button--next" type="button" aria-label="Следующий отзыв"
+            data-slider-next>
+            <svg class="icon" aria-hidden="true">
+              <use href="/src/assets/icons/sprite.svg#icon-arrow-left"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer__container">
+      <div class="footer__left">
+        <a class="footer__logo-link" href="#program" aria-label="Ekskursii.by — на главную">
+          <img class="footer__logo" src="/src/assets/logos/logo_footer.svg" alt="Ekskursii.by" width="180"
+            height="40" />
+        </a>
+
+        <address class="footer__contacts">
+          <strong class="footer__subtitle">Контакты</strong>
+          <a class="footer__link" href="tel:+375173944913">
+            <svg class="icon" aria-hidden="true">
+              <use href="/src/assets/icons/sprite.svg#icon-phone"></use>
+            </svg>
+            +375 17 394-49-13
+          </a>
+          <a class="footer__link" href="tel:+375297566665">
+            <svg class="icon" aria-hidden="true">
+              <use href="/src/assets/icons/sprite.svg#icon-phone"></use>
+            </svg>
+            +375 29 756-66-65
+          </a>
+
+          <div class="footer__socials" aria-label="Социальные сети">
+            <a class="footer__social" href="#" aria-label="WhatsApp">
+              <svg class="icon">
+                <use href="/src/assets/icons/sprite.svg#icon-whatsapp"></use>
+              </svg>
+            </a>
+            <a class="footer__social" href="#" aria-label="Telegram">
+              <svg class="icon">
+                <use href="/src/assets/icons/sprite.svg#icon-telegram"></use>
+              </svg>
+            </a>
+            <a class="footer__social" href="#" aria-label="Viber">
+              <svg class="icon footer__social-icon--viber">
+                <use href="/src/assets/icons/sprite.svg#icon-viber"></use>
+              </svg>
+            </a>
+          </div>
+        </address>
+      </div>
+
+      <div class="footer__right">
+        <a class="footer__company-link" href="#">
+          © Частное научно-производственное унитарное предприятие<br />
+          “Автоматизированные технологии туризма”
+        </a>
+        <p class="footer__text">
+          Свидетельство о регистрации №1080 от 9.08.2007 выдано Минским горисполкомом. УНП: 190855081 Сертификат
+          соответствия туристических услуг СТБ № BY/112 04.03.071.01 00099 выдан Национальным агентством по туризму РБ,
+          действителен до 22.10.2029 г.
+        </p>
+      </div>
+
+      <p class="footer__copy">© 2007–2026 Частное научно-производственное унитарное предприятие “Автоматизированные
+        технологии туризма”</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>

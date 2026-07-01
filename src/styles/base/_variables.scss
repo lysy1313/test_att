@@ -1,0 +1,21 @@
+:root {
+  --color-white: #ffffff;
+  --color-text: #233849;
+  --color-blue: #4d799d;
+  --color-gray: #727272;
+  --color-gray-light: #b9b9b9;
+  --color-border: #d9d9d9;
+  --color-yellow: #f2b124;
+  --color-page: #ffffff;
+
+  --shadow-card: 0 4px 18px rgba(35, 56, 73, 0.08);
+  --shadow-dropdown: 0 8px 18px rgba(35, 56, 73, 0.28);
+
+  --duration-fast: 0.18s;
+  --duration-base: 0.24s;
+  --duration-slow: 0.38s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-main: "Poppins", Arial, Helvetica, sans-serif;
+  --container-width: 1440px;
+}

@@ -1,0 +1,310 @@
+.schedule {
+  padding: 82px 0 72px;
+  background: var(--color-white);
+}
+
+.schedule__title {
+  margin-bottom: 44px;
+  color: var(--color-text);
+  font-size: 30px;
+  line-height: 1.35;
+  font-weight: 700;
+  text-align: center;
+}
+
+.schedule__title span {
+  font-size: inherit;
+}
+
+.schedule__form {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 190px;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 28px;
+  padding: 30px 32px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.schedule__field {
+  min-width: 0;
+}
+
+.schedule__label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.schedule__input,
+.schedule__select {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  font-size: 18px;
+  transition:
+    border-color var(--duration-base) var(--ease),
+    box-shadow var(--duration-base) var(--ease),
+    color var(--duration-base) var(--ease);
+}
+
+.schedule__select {
+  cursor: pointer;
+}
+
+.schedule__input::placeholder {
+  color: var(--color-gray-light);
+}
+
+.schedule__input:hover,
+.schedule__select:hover {
+  border-color: var(--color-blue);
+}
+
+.schedule__input:focus,
+.schedule__select:focus {
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px rgba(77, 121, 157, 0.18);
+  outline: none;
+}
+
+.schedule__search {
+  min-height: 36px;
+  padding-inline: 32px;
+  border-color: var(--color-blue);
+  color: var(--color-white);
+  background: var(--color-blue);
+  text-transform: none;
+}
+
+.schedule__search:hover,
+.schedule__search:focus-visible {
+  border-color: var(--color-blue);
+  color: var(--color-blue);
+  background: transparent;
+  box-shadow: none;
+}
+
+.schedule__search:focus-visible {
+  box-shadow: 0 0 0 3px rgba(77, 121, 157, 0.22);
+}
+
+.schedule__message {
+  position: absolute;
+  left: 32px;
+  bottom: 8px;
+  color: var(--color-blue);
+  font-size: 12px;
+}
+
+.schedule__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+.schedule-card {
+  position: relative;
+  min-height: 103px;
+  padding: 18px 16px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-white);
+  box-shadow: 0 2px 8px rgba(35, 56, 73, 0.04);
+  transition:
+    border-color var(--duration-base) var(--ease),
+    box-shadow var(--duration-base) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+
+.schedule-card:hover {
+  border-color: rgba(77, 121, 157, 0.42);
+  box-shadow: 0 8px 20px rgba(35, 56, 73, 0.09);
+  transform: translateY(-1px);
+}
+
+.schedule-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.schedule-card__date,
+.schedule-card__price {
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.schedule-card__price {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.schedule-card__time,
+.schedule-card__places {
+  color: #2d3b45;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.schedule-card__places {
+  margin-top: 12px;
+}
+
+.schedule-card__button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  min-height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--color-yellow);
+  border-radius: 2px;
+  color: var(--color-white);
+  background: var(--color-yellow);
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    color var(--duration-base) var(--ease),
+    background-color var(--duration-base) var(--ease),
+    box-shadow var(--duration-base) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+
+.schedule-card__button:hover,
+.schedule-card__button:focus-visible {
+  color: var(--color-yellow);
+  background: var(--color-white);
+  outline: none;
+}
+
+.schedule-card__button:focus-visible {
+  box-shadow: 0 0 0 3px rgba(242, 177, 36, 0.24);
+}
+
+.schedule-card__button:active {
+  transform: translateY(1px);
+}
+
+.schedule-card--disabled,
+.schedule-card--disabled:hover {
+  border-color: var(--color-border);
+  box-shadow: 0 2px 8px rgba(35, 56, 73, 0.04);
+  transform: none;
+}
+
+.schedule-card--disabled .schedule-card__date,
+.schedule-card--disabled .schedule-card__price,
+.schedule-card--disabled .schedule-card__time,
+.schedule-card--disabled .schedule-card__places {
+  color: var(--color-gray-light);
+}
+
+@media (max-width: 1180px) {
+  .schedule__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .schedule__search {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .schedule {
+    padding: 44px 0 50px;
+  }
+
+  .schedule__title {
+    max-width: 320px;
+    margin: 0 auto 26px;
+    font-size: 27px;
+    line-height: 1.45;
+  }
+
+  .schedule__form,
+  .schedule__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule__form {
+    gap: 17px;
+    margin-bottom: 20px;
+    padding: 24px 30px 30px;
+    box-shadow: 0 4px 20px rgba(35, 56, 73, 0.1);
+  }
+
+  .schedule__label {
+    margin-bottom: 7px;
+  }
+
+  .schedule__input,
+  .schedule__select {
+    height: 28px;
+    padding-inline: 9px;
+  }
+
+  .schedule__search {
+    grid-column: auto;
+    width: 100%;
+    min-height: 33px;
+    margin-top: 2px;
+    padding-inline: 18px;
+  }
+
+  .schedule__message {
+    position: static;
+    margin-top: -8px;
+  }
+
+  .schedule__cards {
+    gap: 10px;
+  }
+
+  .schedule-card {
+    min-height: 96px;
+    padding: 12px 12px 13px;
+  }
+
+  .schedule-card:not(.schedule-card--disabled) {
+    padding-bottom: 44px;
+  }
+
+  .schedule-card__header {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .schedule-card__price {
+    max-width: 94px;
+    white-space: normal;
+  }
+
+  .schedule-card__places {
+    margin-top: 10px;
+  }
+
+  .schedule-card__button {
+    right: 12px;
+    bottom: 12px;
+    min-height: 25px;
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .schedule__form {
+    padding-inline: 26px;
+  }
+}

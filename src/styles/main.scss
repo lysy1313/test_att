@@ -1,0 +1,19 @@
+@use "./base/variables";
+@use "./base/reset";
+@use "./layout/global";
+@use "./components/icons";
+@use "./components/header";
+@use "./components/hero";
+@use "./components/schedule";
+@use "./components/reviews";
+@use "./components/footer";
+
+.footer__social .icon {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.footer__social svg {
+  display: block;
+}

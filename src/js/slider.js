@@ -1,4 +1,15 @@
 const REVIEW_EXPANDED_CLASS = "is-expanded";
+const REVIEW_TOGGLE_HIDDEN_CLASS = "is-hidden";
+const RESIZE_DEBOUNCE_DELAY = 120;
+
+const debounce = (callback, delay = RESIZE_DEBOUNCE_DELAY) => {
+  let timeoutId;
+
+  return (...args) => {
+    window.clearTimeout(timeoutId);
+    timeoutId = window.setTimeout(() => callback(...args), delay);
+  };
+};
 
 export function initReviewsSlider() {
   const viewport = document.querySelector("[data-reviews-viewport]");
@@ -36,7 +47,49 @@ export function initReviewsSlider() {
     nextButton.disabled = activeIndex === maxIndex;
   };
 
+  const isTextOverflowing = (card, text) => {
+    const wasExpanded = card.classList.contains(REVIEW_EXPANDED_CLASS);
+
+    card.classList.remove(REVIEW_EXPANDED_CLASS);
+    const isOverflowing = text.scrollHeight > text.clientHeight + 1;
+
+    if (wasExpanded && isOverflowing) {
+      card.classList.add(REVIEW_EXPANDED_CLASS);
+    }
+
+    return isOverflowing;
+  };
+
+  const updateReviewToggle = (card) => {
+    const text = card.querySelector(".review-card__text");
+    const button = card.querySelector("[data-review-toggle]");
+
+    if (!text || !button) {
+      return;
+    }
+
+    const shouldShowToggle = isTextOverflowing(card, text);
+
+    button.classList.toggle(REVIEW_TOGGLE_HIDDEN_CLASS, !shouldShowToggle);
+    button.hidden = !shouldShowToggle;
+
+    if (!shouldShowToggle) {
+      card.classList.remove(REVIEW_EXPANDED_CLASS);
+      button.setAttribute("aria-expanded", "false");
+      button.textContent = "далее...";
+    }
+  };
+
+  const updateReviewToggles = () => {
+    cards.forEach(updateReviewToggle);
+    updateSlider();
+  };
+
   const toggleReview = (button) => {
+    if (button.hidden || button.classList.contains(REVIEW_TOGGLE_HIDDEN_CLASS)) {
+      return;
+    }
+
     const card = button.closest("[data-review-card]");
 
     if (!card) {
@@ -67,6 +120,12 @@ export function initReviewsSlider() {
     }
   });
 
-  window.addEventListener("resize", updateSlider);
-  updateSlider();
+  const handleResize = debounce(updateReviewToggles);
+  window.addEventListener("resize", handleResize);
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(updateReviewToggles);
+  }
+
+  updateReviewToggles();
 }

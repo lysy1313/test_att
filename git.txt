@@ -1,0 +1,33 @@
+echo "# test_att" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin git@github.com:lysy1313/test_att.git
+git push -u origin main
+
+chore: init project with Vite, SCSS structure and base folders
+feat: add semantic HTML layout with BEM structure
+style: add base styles, variables and responsive layout system
+feat: implement responsive header with burger menu toggle
+feat: add smooth scroll navigation to schedule section
+feat: integrate calendar library for schedule form
+feat: implement reviews slider with navigation controls
+feat: add schedule form validation and client-side handling
+fix: improve responsive layout and interactive UI states
+chore: finalize project, optimize build and prepare deployment
+
+src/
+  assets/
+  styles/
+    base/
+    components/
+    layout/
+    main.scss
+  js/
+    burger.js
+    slider.js
+    smoothScroll.js
+    calendar.js
+    form.js
+  index.html
